@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOPI KITA</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f5efe6;color:#3e2723}
+header{display:flex;align-items:center;justify-content:space-between;padding:15px 30px;background:#3e2723;color:#fff}
+.logo-area{display:flex;align-items:center;gap:10px}
+.logo-area img{width:40px;height:40px;border-radius:50%}
+nav a{color:#fff;margin:0 10px;text-decoration:none}
+.hero{height:80vh;background:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93') center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.hero h1{font-size:3rem}
+section{padding:50px 20px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+.card{background:#fff;border-radius:10px;padding:15px;box-shadow:0 4px 10px rgba(0,0,0,0.1);cursor:pointer;transition:0.3s;position:relative}
+.card:hover{transform:scale(1.05)}
+.card img{width:100%;height:130px;object-fit:cover;border-radius:10px}
+.order-btn{
+  position:absolute;bottom:10px;right:10px;
+  background:#6d4c41;color:#fff;border:none;border-radius:50%;
+  width:40px;height:40px;cursor:pointer;font-size:18px
+}
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);justify-content:center;align-items:center}
+.modal-content{background:#fff;padding:20px;border-radius:10px;width:300px;text-align:center}
+.btn{padding:8px 15px;background:#6d4c41;color:#fff;border:none;border-radius:5px}
+.icons{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:10px}
+.icons a{background:#6d4c41;color:#fff;padding:10px;border-radius:50%;text-decoration:none;animation:float 2s infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.testimoni{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.testi-card{background:#fff;padding:15px;border-radius:10px;width:250px}
+footer{background:#3e2723;color:#fff;padding:20px}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo-area">
+    <img src="c:\Users\Lenovo\Downloads\download.png" alt="logo">
+    <h2>Kopi Kita</h2>
+  </div>
+  <nav>
+    <a href="#menu">Menu</a>
+    <a href="#testimoni">Testimoni</a>
+    <a href="#contact">Kontak</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Nikmati Kopi Terbaik</h1>
+    <p>Kopi lokal rasa internasional ☕</p>
+  </div>
+</div>
+
+<section id="menu">
+  <h2>Menu</h2>
+  <div class="grid" id="product-list"></div>
+</section>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3 id="nama"></h3>
+    <p id="desc"></p>
+    <p id="harga"></p>
+    <p id="stock"></p>
+    <button onclick="kurang()">-</button>
+    <span id="qty">0</span>
+    <button onclick="tambah()">+</button>
+    <br><br>
+    <button class="btn" onclick="pesanWA()">Pesan Sekarang</button>
+    <br><br>
+    <button class="btn" onclick="tutup()">Tutup</button>
+  </div>
+</div>
+
+<section id="testimoni">
+  <h2>Testimoni</h2>
+  <div class="testimoni">
+    <div class="testi-card">"Kopinya enak banget!" ⭐⭐⭐⭐⭐</div>
+    <div class="testi-card">"Tempat favorit nongkrong!" ⭐⭐⭐⭐⭐</div>
+    <div class="testi-card">"Harga terjangkau, rasa premium" ⭐⭐⭐⭐</div>
+  </div>
+</section>
+
+<div class="icons">
+  <a href="#">WA</a>
+  <a href="#">💬</a>
+</div>
+
+<footer>
+  <p>© 2026 Kopi Kita</p>
+</footer>
+
+<script>
+const produk = [
+  {nama:"Espresso", img:"c:/Users/Lenovo/Downloads/espresso .jpeg"},
+  {nama:"Americano", img:"c:/Users/Lenovo/Downloads/americano.jpeg"},
+  {nama:"Cappuccino", img:"c:/Users/Lenovo/Downloads/cappuccino.jpeg"},
+  {nama:"Latte", img:"c:/Users/Lenovo/Downloads/latte.jpeg"},
+  {nama:"Mocha", img:"c:/Users/Lenovo/Downloads/mocha.jpeg"},
+
+  {nama:"Kentang Goreng", img:"c:/Users/Lenovo/Downloads/kentang goreng.jpeg"},
+  {nama:"Roti Bakar", img:"c:/Users/Lenovo/Downloads/roti bakar .jpeg"},
+  {nama:"Donat", img:"c:/Users/Lenovo/Downloads/donat.jpeg"},
+  {nama:"Pisang Goreng", img:"c:/Users/Lenovo/Downloads/pisang goreng.jpeg"},
+  {nama:"Cake", img:"c:/Users/Lenovo/Downloads/cake .jpeg"},
+
+  {nama:"Arabica", img:"c:/Users/Lenovo/Downloads/arabica .jpeg"},
+  {nama:"Robusta", img:"c:/Users/Lenovo/Downloads/robusta.jpeg"},
+  {nama:"Blend", img:"c:/Users/Lenovo/Downloads/kopi bubuk blend.png"},
+  {nama:"Premium", img:"c:/Users/Lenovo/Downloads/kopi bubuk premium.png"},
+  {nama:"Organic", img:"c:/Users/Lenovo/Downloads/kopi bubuk organic.png"},
+
+  {nama:"Vanilla Latte", img:"c:/Users/Lenovo/Downloads/vanilla latte .jpeg"},
+  {nama:"Caramel Latte", img:"c:/Users/Lenovo/Downloads/caramel latte .jpeg"},
+  {nama:"Hazelnut Latte", img:"c:/Users/Lenovo/Downloads/hazelnut latte.jpeg"},
+  {nama:"Matcha Latte", img:"c:/Users/Lenovo/Downloads/matcha latte.jpeg"},
+  {nama:"Choco Latte", img:"c:/Users/Lenovo/Downloads/choco latte.jpeg"}
+];
+
+produk.forEach((p,i)=>{
+  if(i < 5){
+    p.harga = 12000 + i*2000;
+  } else if(i < 10){
+    p.harga = 8000 + (i-5)*2000;
+  } else if(i < 15){
+    p.harga = 10000 + (i-10)*1500;
+  } else {
+    p.harga = 20000 + (i-15)*2000;
+  }
+
+  p.stock = 10 + i;
+  p.desc = "Produk berkualitas pilihan terbaik";
+  p.qty = 0; // 🔥 tambahan
+});
+
+let current=0;
+
+function tampil(){
+  const list=document.getElementById("product-list");
+  list.innerHTML="";
+  produk.forEach((p,i)=>{
+    list.innerHTML += `
+    <div class='card'>
+      <img src='${p.img}'>
+      <h4>${p.nama}</h4>
+
+      ${p.qty > 0 ? `<div style="position:absolute;top:10px;right:10px;background:red;color:#fff;border-radius:50%;padding:5px 8px;font-size:12px">${p.qty}</div>` : ""}
+
+      <button class='order-btn' onclick='event.stopPropagation(); detail(${i})'>🛒</button>
+    </div>`
+  })
+}
+
+function detail(i){
+  current=i;
+  document.getElementById("modal").style.display="flex";
+  document.getElementById("nama").innerText=produk[i].nama;
+  document.getElementById("desc").innerText=produk[i].desc;
+  document.getElementById("harga").innerText="Rp "+produk[i].harga;
+  document.getElementById("stock").innerText="Stock Maks: "+produk[i].stock;
+  document.getElementById("qty").innerText=produk[i].qty;
+}
+
+function tambah(){
+  let p = produk[current];
+  if(p.qty < p.stock){
+    p.qty++;
+  }
+  document.getElementById("qty").innerText=p.qty;
+  tampil(); // update badge
+}
+
+function kurang(){
+  let p = produk[current];
+  if(p.qty > 0){
+    p.qty--;
+  }
+  document.getElementById("qty").innerText=p.qty;
+  tampil();
+}
+
+function tutup(){
+  document.getElementById("modal").style.display="none";
+}
+
+function pesanWA(){
+  let p = produk[current];
+
+  if(p.qty == 0){
+    alert("Pilih jumlah dulu!");
+    return;
+  }
+
+  let pesan = `Halo, saya ingin pesan:\n\n${p.nama}\nJumlah: ${p.qty} pcs\nTotal: Rp ${p.qty * p.harga}`;
+  let url = `https://wa.me/6285648323608?text=${encodeURIComponent(pesan)}`;
+  window.open(url,'_blank');
+}
+
+window.onload=tampil;
+</script>
+
+</body>
+</html>
